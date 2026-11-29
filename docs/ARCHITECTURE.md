@@ -11,6 +11,7 @@ PC Windows
 OpenCV VideoCapture
       │
       ├── Exibição local
+      │     └── Janela redimensionável (OpenCV WINDOW_NORMAL)
       ├── Estimativa de FPS
       ├── Gravação opcional
       └── Métricas da sessão
@@ -35,4 +36,8 @@ A opção `--stats-json` gera um documento com versão de esquema, horário UTC 
 
 O motivo `read_ended` indica apenas que a leitura deixou de entregar frames. A interface OpenCV utilizada não diferencia fim normal do fluxo e perda de conexão. O relatório não deve ser usado como diagnóstico definitivo da rede.
 
+O tamanho inicial da janela pode ser definido com `--window-size LARGURAxALTURA`; a janela pode ser redimensionada ou maximizada pelo sistema operacional.
+
 Uma futura integração de voo deverá ser um componente separado, com protocolo documentado, testes próprios, simulação e mecanismos de segurança.
+
+O plano de fases, evidências e pendências do projeto está em [ROADMAP.md](ROADMAP.md).

@@ -12,6 +12,7 @@ Ferramentas iniciais para investigar a câmera e a conectividade de um drone de 
 - Opcionalmente gravar o vídeo recebido.
 - Salvar métricas e o resultado da sessão em JSON para diagnóstico.
 - Encerrar a captura com segurança ao pressionar `q` ou `Esc`.
+- Abrir a visualização em janela redimensionável para facilitar a inspeção do vídeo.
 - Manter a recepção de vídeo separada de qualquer futuro módulo de controle de voo.
 
 ## Evidências e configuração conhecida
@@ -23,6 +24,8 @@ Ferramentas iniciais para investigar a câmera e a conectividade de um drone de 
 | Endereço do dispositivo na rede | `192.168.1.1` (gateway observado pelo mantenedor) |
 | Fluxo RTSP | `rtsp://192.168.1.1:7070/webcam` |
 | VLC recebe a imagem | Testado manualmente com sucesso pelo mantenedor |
+| Captura e gravação pelo PC | Teste manual informado pelo mantenedor; cerca de 3,9 mil frames gravados |
+| Qualidade do transporte RTSP | Ainda precisa de investigação; o log mostra frames descartados e resposta `461 Unsupported Transport` |
 | Protocolo de comandos | Não identificado; não enviar comandos |
 | Modelo exato / placa / firmware | Ainda não confirmados |
 
@@ -72,9 +75,15 @@ As opções podem ser combinadas:
 python -m aetheris_drone --record recordings/teste.mp4 --stats-json recordings/diagnostico.json
 ```
 
+A janela começa em 960×540 pixels e pode ser redimensionada ou maximizada. Para escolher outro tamanho inicial:
+
+```powershell
+python -m aetheris_drone --window-size 1280x720
+```
+
 O relatório registra `read_ended` quando o leitor OpenCV deixa de fornecer frames. A API `VideoCapture.read()` não permite distinguir, por si só, um fim normal do fluxo de uma desconexão; portanto, esse estado não deve ser interpretado como diagnóstico definitivo da causa.
 
-Para encerrar, pressione `q` ou `Esc` na janela do vídeo.
+Para encerrar, pressione `q` ou `Esc` na janela do vídeo. O registro de aproximadamente 3,9 mil frames confirma uma captura manual bem-sucedida; os avisos de pacotes descartados ainda precisam ser investigados antes de usar o vídeo como base para navegação.
 
 ## Estrutura
 
@@ -119,11 +128,7 @@ Os testes atuais verificam configuração, cálculos auxiliares, fluxo da CLI e 
 
 ## Próximas etapas
 
-1. Testar estabilidade da recepção por sessões curtas e depois mais longas.
-2. Comparar relatórios de sessões, observando FPS, duração e encerramentos.
-3. Identificar com segurança os serviços de rede expostos pelo drone, sem enviar comandos.
-4. Investigar documentação e hardware antes de qualquer integração de controle.
-5. Avaliar simulação e mecanismos de parada/failsafe antes de testes físicos de autonomia.
+O plano incremental está em [docs/ROADMAP.md](docs/ROADMAP.md). A prioridade seguinte é medir a qualidade do enlace e registrar o modelo exato do equipamento. Sinal Wi-Fi pode indicar qualidade da conexão, mas não é uma medida confiável de distância.
 
 ## Licença
 

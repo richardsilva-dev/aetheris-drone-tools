@@ -15,6 +15,26 @@ import cv2
 from .reporting import write_session_report
 from .video import VideoConfig, ensure_parent, estimate_fps, iter_frames, open_capture
 
+WINDOW_NAME = "Aetheris - Drone Video (somente leitura)"
+
+
+def _parse_window_size(value: str) -> tuple[int, int]:
+    """Converte WIDTHxHEIGHT e rejeita tamanhos que não cabem na janela."""
+    try:
+        width_text, height_text = value.lower().split("x", maxsplit=1)
+        width, height = int(width_text), int(height_text)
+    except (AttributeError, TypeError, ValueError) as exc:
+        raise argparse.ArgumentTypeError(
+            "Use o formato LARGURAxALTURA, por exemplo 1280x720."
+        ) from exc
+
+    if width < 320 or height < 240:
+        raise argparse.ArgumentTypeError(
+            "A janela precisa ter pelo menos 320x240 pixels."
+        )
+
+    return width, height
+
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
@@ -35,6 +55,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--stats-json",
         metavar="ARQUIVO",
         help="Salva métricas e o resultado da sessão em um relatório JSON.",
+    )
+    parser.add_argument(
+        "--window-size",
+        type=_parse_window_size,
+        default=(960, 540),
+        metavar="LARGURAxALTURA",
+        help="Tamanho inicial da janela redimensionável (padrão: 960x540).",
     )
     return parser
 
@@ -98,6 +125,7 @@ def main() -> int:
     frames_seen = 0
     first_frame_timestamp = None
     last_frame_timestamp = None
+    window_created = False
 
     session_started_at = datetime.now(timezone.utc).isoformat()
     session_started = monotonic()
@@ -166,7 +194,12 @@ def main() -> int:
 
                 writer.write(frame)
 
-            cv2.imshow("Aetheris - Drone Video (somente leitura)", display)
+            if not window_created:
+                cv2.namedWindow(WINDOW_NAME, cv2.WINDOW_NORMAL)
+                cv2.resizeWindow(WINDOW_NAME, *args.window_size)
+                window_created = True
+
+            cv2.imshow(WINDOW_NAME, display)
 
             key = cv2.waitKey(1) & 0xFF
 

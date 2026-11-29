@@ -2,9 +2,12 @@
 import json
 from unittest.mock import Mock
 
+import pytest
+
 from aetheris_drone import cli
 
 QUIT_KEY = ord("q")
+
 
 class FakeFrame:
     def __init__(self, width: int = 640, height: int = 480):
@@ -50,9 +53,43 @@ class FakeWriter:
 
 def configure_display(monkeypatch, wait_key=QUIT_KEY):
     monkeypatch.setattr(cli.cv2, "putText", lambda image, *args: image)
+    monkeypatch.setattr(cli.cv2, "namedWindow", lambda *args: None)
+    monkeypatch.setattr(cli.cv2, "resizeWindow", lambda *args: None)
     monkeypatch.setattr(cli.cv2, "imshow", lambda *args: None)
     monkeypatch.setattr(cli.cv2, "waitKey", lambda delay: wait_key)
     monkeypatch.setattr(cli.cv2, "destroyAllWindows", lambda: None)
+
+
+def test_window_size_parser_accepts_custom_dimensions():
+    args = cli.build_parser().parse_args(["--window-size", "1280x720"])
+
+    assert args.window_size == (1280, 720)
+
+
+def test_window_size_parser_rejects_too_small_dimensions():
+    parser = cli.build_parser()
+
+    with pytest.raises(SystemExit) as exc:
+        parser.parse_args(["--window-size", "200x100"])
+    assert exc.value.code == 2
+
+
+def test_video_window_is_resizable_and_uses_requested_initial_size(monkeypatch):
+    monkeypatch.setattr(
+        "sys.argv", ["aetheris-video", "--window-size", "1200x800"]
+    )
+    capture = FakeCapture()
+    configure_capture(monkeypatch, capture, [FakeFrame()])
+    configure_display(monkeypatch)
+    named_window = Mock()
+    resize_window = Mock()
+    monkeypatch.setattr(cli.cv2, "namedWindow", named_window)
+    monkeypatch.setattr(cli.cv2, "resizeWindow", resize_window)
+
+    assert cli.main() == 0
+
+    named_window.assert_called_once_with(cli.WINDOW_NAME, cli.cv2.WINDOW_NORMAL)
+    resize_window.assert_called_once_with(cli.WINDOW_NAME, 1200, 800)
 
 
 def configure_capture(monkeypatch, capture, frames):
