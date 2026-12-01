@@ -51,6 +51,10 @@ Somente após documentação verificável e testes no simulador, planejar uma in
 
 Missões externas, percurso por cidade e mapeamento urbano ficam para uma etapa posterior, que exige posicionamento adequado, avaliação de alcance, energia de retorno, geofencing e revisão das regras aplicáveis.
 
+## Protocolo de validação de sessões RTSP
+
+Consulte [RTSP_SESSION_TEST_PLAN.md](RTSP_SESSION_TEST_PLAN.md) antes de coletar evidências de estabilidade. O protocolo mantém a operação somente leitura, separa preview de gravação e define como registrar falhas sem inferir causas não comprovadas.
+
 ## Informações que ainda faltam
 
 - fabricante e modelo exatos do drone;
