@@ -20,16 +20,16 @@ Ferramentas iniciais para investigar a câmera e a conectividade de um drone de 
 | Item | Estado |
 |---|---|
 | Aplicativo usado | RC UFO, versão 1.9.7 (informado pelo mantenedor) |
-| Rede Wi-Fi | `WIFI-UFO-a84c3c` (informado pelo mantenedor) |
-| Endereço do dispositivo na rede | `192.168.1.1` (gateway observado pelo mantenedor) |
-| Fluxo RTSP | `rtsp://192.168.1.1:7070/webcam` |
+| Rede Wi-Fi | Identificador privado omitido do repositório |
+| Endereço do dispositivo na rede | Endereço local omitido; configurar a URL por argumento |
+| Fluxo RTSP | URL privada omitida; configurar localmente |
 | VLC recebe a imagem | Testado manualmente com sucesso pelo mantenedor |
 | Captura e gravação pelo PC | Teste manual informado pelo mantenedor; cerca de 3,9 mil frames gravados |
 | Qualidade do transporte RTSP | Ainda precisa de investigação; o log mostra frames descartados e resposta `461 Unsupported Transport` |
 | Protocolo de comandos | Não identificado; não enviar comandos |
 | Modelo exato / placa / firmware | Ainda não confirmados |
 
-Os dados de rede podem mudar entre sessões ou variantes do drone. Configure a URL por argumento ou variável de ambiente em vez de presumir que ela será permanente.
+Os dados de rede podem mudar entre sessões ou variantes do drone. Configure a URL por argumento ou variável de ambiente em vez de presumir que ela será permanente. Não versionar SSIDs, endereços locais, caminhos privados, credenciais ou tokens em documentação pública.
 
 ## Requisitos
 
@@ -42,25 +42,25 @@ Os dados de rede podem mudar entre sessões ou variantes do drone. Configure a U
 
 ```powershell
 py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\\.venv\\Scripts\\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
-Se a ativação do ambiente virtual for bloqueada pela política do PowerShell, execute os comandos usando diretamente `.\.venv\Scripts\python.exe`.
+Se a ativação do ambiente virtual for bloqueada pela política do PowerShell, execute os comandos usando diretamente `.\\.venv\\Scripts\\python.exe`.
 
 ## Executar o receptor
 
-Conecte o computador à rede Wi-Fi do drone e execute:
+Conecte o computador à rede Wi-Fi do drone e substitua os placeholders pela URL RTSP observada para o equipamento:
 
 ```powershell
-python -m aetheris_drone --url rtsp://192.168.1.1:7070/webcam
+python -m aetheris_drone --url "rtsp://<IP_DO_DRONE>:<PORTA>/<CAMINHO>"
 ```
 
 Para gravar a sessão:
 
 ```powershell
-python -m aetheris_drone --url rtsp://192.168.1.1:7070/webcam --record recordings/teste.mp4
+python -m aetheris_drone --record recordings/teste.mp4
 ```
 
 Para gerar um relatório JSON com duração, quantidade de frames, FPS médio, resultado e motivo do encerramento:
