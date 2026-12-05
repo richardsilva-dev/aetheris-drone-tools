@@ -42,12 +42,12 @@ Os dados de rede podem mudar entre sessões ou variantes do drone. Configure a U
 
 ```powershell
 py -3.11 -m venv .venv
-.\\.venv\\Scripts\\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
-Se a ativação do ambiente virtual for bloqueada pela política do PowerShell, execute os comandos usando diretamente `.\\.venv\\Scripts\\python.exe`.
+Se a ativação do ambiente virtual for bloqueada pela política do PowerShell, execute os comandos usando diretamente `.\.venv\Scripts\python.exe`.
 
 ## Executar o receptor
 
@@ -60,19 +60,19 @@ python -m aetheris_drone --url "rtsp://<IP_DO_DRONE>:<PORTA>/<CAMINHO>"
 Para gravar a sessão:
 
 ```powershell
-python -m aetheris_drone --record recordings/teste.mp4
+python -m aetheris_drone --url "rtsp://<IP_DO_DRONE>:<PORTA>/<CAMINHO>" --record recordings/teste.mp4
 ```
 
 Para gerar um relatório JSON com duração, quantidade de frames, FPS médio, resultado e motivo do encerramento:
 
 ```powershell
-python -m aetheris_drone --stats-json recordings/diagnostico.json
+python -m aetheris_drone --url "rtsp://<IP_DO_DRONE>:<PORTA>/<CAMINHO>" --stats-json recordings/diagnostico.json
 ```
 
 As opções podem ser combinadas:
 
 ```powershell
-python -m aetheris_drone --record recordings/teste.mp4 --stats-json recordings/diagnostico.json
+python -m aetheris_drone --url "rtsp://<IP_DO_DRONE>:<PORTA>/<CAMINHO>" --record recordings/teste.mp4 --stats-json recordings/diagnostico.json
 ```
 
 A janela começa em 960×540 pixels e pode ser redimensionada ou maximizada. Para escolher outro tamanho inicial:
