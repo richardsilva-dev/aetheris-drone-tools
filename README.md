@@ -133,3 +133,15 @@ O plano incremental está em [docs/ROADMAP.md](docs/ROADMAP.md). A prioridade se
 ## Licença
 
 MIT. Consulte [LICENSE](LICENSE).
+
+## Desenvolvimento com IA e estado do projeto
+
+**Transparência sobre a autoria:** este repositório foi desenvolvido com participação substancial de ferramentas de inteligência artificial. A implementação e parte relevante da documentação foram geradas e refinadas iterativamente por IA; o mantenedor não escreveu sozinho, manualmente, toda a base de código. Sua participação consistiu em definir o objetivo, fornecer contexto e requisitos, estabelecer limites de segurança, orientar as etapas por prompts, revisar os resultados e solicitar ajustes e validações.
+
+O processo foi conduzido em tarefas delimitadas, com instruções que apresentavam o contexto do repositório, o comportamento esperado, as restrições técnicas, os critérios de aceitação e os testes desejados. As respostas eram avaliadas e refinadas conforme os resultados de testes, verificações estáticas e revisões da documentação. Neste projeto, uma restrição central foi manter a captura de vídeo em modo somente leitura e separar claramente qualquer investigação futura de um possível controle de voo. Testes de hardware e confirmação do comportamento com o equipamento real continuam dependendo de execução e avaliação humanas.
+
+Não foi mantido um registro completo e auditável de todos os prompts em sua forma literal. Portanto, esta seção descreve honestamente a metodologia e os tipos de instruções utilizados, mas não apresenta transcrições inventadas como se fossem os prompts originais.
+
+**Estado:** o projeto permanece incompleto e em estágio experimental. A captura RTSP e os recursos descritos neste README não significam que o protocolo de controle do drone foi identificado, nem que exista controle autônomo, navegação ou validação abrangente em hardware real. Há questões técnicas e testes pendentes.
+
+**Continuidade e licença:** o repositório está disponível sob a licença MIT já incluída. Qualquer pessoa pode estudar, utilizar, modificar, distribuir ou dar continuidade ao projeto conforme os termos dessa licença e as licenças de eventuais dependências. Revisões, melhorias e validações independentes são bem-vindas.
