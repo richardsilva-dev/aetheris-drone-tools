@@ -20,9 +20,9 @@ Ferramentas iniciais para investigar a câmera e a conectividade de um drone de 
 | Item | Estado |
 |---|---|
 | Aplicativo usado | RC UFO, versão 1.9.7 (informado pelo mantenedor) |
-| Rede Wi-Fi | `WIFI-UFO-a84c3c` (informado pelo mantenedor) |
-| Endereço do dispositivo na rede | `192.168.1.1` (gateway observado pelo mantenedor) |
-| Fluxo RTSP | `rtsp://192.168.1.1:7070/webcam` |
+| Rede Wi-Fi | `<SSID_PRIVADO>` (redigido; configure localmente) |
+| Endereço do dispositivo na rede | `<IP_LOCAL>` (redigido; configure localmente) |
+| Fluxo RTSP | `rtsp://<IP_LOCAL>:7070/webcam` |
 | VLC recebe a imagem | Testado manualmente com sucesso pelo mantenedor |
 | Captura e gravação pelo PC | Teste manual informado pelo mantenedor; cerca de 3,9 mil frames gravados |
 | Qualidade do transporte RTSP | Ainda precisa de investigação; o log mostra frames descartados e resposta `461 Unsupported Transport` |
@@ -54,13 +54,13 @@ Se a ativação do ambiente virtual for bloqueada pela política do PowerShell, 
 Conecte o computador à rede Wi-Fi do drone e execute:
 
 ```powershell
-python -m aetheris_drone --url rtsp://192.168.1.1:7070/webcam
+python -m aetheris_drone --url rtsp://<IP_LOCAL>:7070/webcam
 ```
 
 Para gravar a sessão:
 
 ```powershell
-python -m aetheris_drone --url rtsp://192.168.1.1:7070/webcam --record recordings/teste.mp4
+python -m aetheris_drone --url rtsp://<IP_LOCAL>:7070/webcam --record recordings/teste.mp4
 ```
 
 Para gerar um relatório JSON com duração, quantidade de frames, FPS médio, resultado e motivo do encerramento:
