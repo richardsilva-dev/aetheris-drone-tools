@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import math
+import os
 import sys
 from collections import deque
 from datetime import datetime, timezone
@@ -43,8 +44,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--url",
-        default="rtsp://192.168.1.1:7070/webcam",
-        help="URL RTSP da câmera do drone.",
+        default=os.environ.get("AETHERIS_RTSP_URL"),
+        help=(
+            "URL RTSP da câmera do drone. Também pode ser definida por "
+            "AETHERIS_RTSP_URL; não há endpoint privado padrão."
+        ),
     )
     parser.add_argument(
         "--record",
@@ -115,7 +119,10 @@ def _get_recording_fps(capture: cv2.VideoCapture) -> float:
 
 
 def main() -> int:
-    args = build_parser().parse_args()
+    parser = build_parser()
+    args = parser.parse_args()
+    if not args.url:
+        parser.error("informe --url ou configure AETHERIS_RTSP_URL.")
 
     capture = None
     writer = None

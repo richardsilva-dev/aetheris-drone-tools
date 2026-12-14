@@ -9,6 +9,11 @@ from aetheris_drone import cli
 QUIT_KEY = ord("q")
 
 
+@pytest.fixture(autouse=True)
+def default_test_rtsp_url(monkeypatch) -> None:
+    monkeypatch.setenv("AETHERIS_RTSP_URL", "rtsp://camera.example/live")
+
+
 class FakeFrame:
     def __init__(self, width: int = 640, height: int = 480):
         self.shape = (height, width, 3)
@@ -468,3 +473,34 @@ def test_stats_json_redacts_credentials_and_query_from_rejected_url(
     assert report["source_url"] == "rtsp://camera.example/[redacted]"
     assert secret not in serialized
     open_capture.assert_not_called()
+
+
+def test_cli_requires_explicit_or_environment_url(monkeypatch) -> None:
+    monkeypatch.delenv("AETHERIS_RTSP_URL")
+    monkeypatch.setattr("sys.argv", ["aetheris-video"])
+
+    with pytest.raises(SystemExit) as exc:
+        cli.main()
+
+    assert exc.value.code == 2
+
+
+def test_cli_explicit_url_overrides_environment(monkeypatch) -> None:
+    monkeypatch.setenv("AETHERIS_RTSP_URL", "rtsp://environment.example/live")
+    monkeypatch.setattr(
+        "sys.argv",
+        ["aetheris-video", "--url", "rtsp://explicit.example/live"],
+    )
+
+    args = cli.build_parser().parse_args()
+
+    assert args.url == "rtsp://explicit.example/live"
+
+
+def test_cli_uses_environment_url_when_argument_is_omitted(monkeypatch) -> None:
+    monkeypatch.setenv("AETHERIS_RTSP_URL", "rtsp://environment.example/live")
+    monkeypatch.setattr("sys.argv", ["aetheris-video"])
+
+    args = cli.build_parser().parse_args()
+
+    assert args.url == "rtsp://environment.example/live"
